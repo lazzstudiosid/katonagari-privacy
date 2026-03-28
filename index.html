@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy — Katonagari</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --surface: #1a1a1e;
+      --border: #2a2a30;
+      --accent: #c9a96e;
+      --text-primary: #f0ece3;
+      --text-muted: #7a7670;
+      --text-dim: #4a4845;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* Subtle background grain */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 32px 120px;
+    }
+
+    /* Header */
+    .header {
+      margin-bottom: 64px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px 6px 10px;
+      margin-bottom: 28px;
+    }
+
+    .app-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 14px;
+      color: #0f0f10;
+      font-weight: 400;
+    }
+
+    .app-badge span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .effective-date {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.8;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-number {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.7;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 15px;
+      color: #a09c96;
+      margin-bottom: 14px;
+      font-weight: 300;
+    }
+
+    /* Highlight box */
+    .highlight-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+
+    .highlight-box p {
+      margin: 0;
+      color: var(--text-primary);
+      font-weight: 400;
+      font-size: 15px;
+    }
+
+    /* List */
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0;
+    }
+
+    ul li {
+      font-size: 15px;
+      color: #a09c96;
+      padding: 8px 0 8px 24px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      font-weight: 300;
+    }
+
+    ul li:last-child { border-bottom: none; }
+
+    ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      opacity: 0.6;
+      font-size: 12px;
+      top: 10px;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 56px 0;
+    }
+
+    /* Contact */
+    .contact-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+    }
+
+    .contact-block h2 {
+      margin-bottom: 8px;
+    }
+
+    .contact-block p {
+      margin-bottom: 16px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,169,110,0.3);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+
+    .contact-email:hover {
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 80px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: gap;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 16px;
+      color: var(--text-dim);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="app-badge">
+        <div class="app-icon">K</div>
+        <span>Katonagari</span>
+      </div>
+      <h1>Privacy Policy</h1>
+      <p class="subtitle">We believe your financial data belongs to you — and only you.</p>
+      <span class="effective-date">Effective: March 28, 2026</span>
+    </div>
+
+    <!-- Section 1 -->
+    <div class="section">
+      <div class="section-number">01</div>
+      <h2>Overview</h2>
+      <p>
+        Katonagari ("we", "our", or "the app") is a personal finance tracker developed by LazzStudioID.
+        This Privacy Policy explains how we handle information when you use our mobile application.
+      </p>
+      <div class="highlight-box">
+        <p>Katonagari does not collect, transmit, or store any personal data on external servers. All data you enter remains exclusively on your device.</p>
+      </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section">
+      <div class="section-number">02</div>
+      <h2>Data We Do Not Collect</h2>
+      <p>We do not collect, access, or share any of the following:</p>
+      <ul>
+        <li>Personal identifiers (name, email, phone number)</li>
+        <li>Financial account credentials or bank information</li>
+        <li>Location data</li>
+        <li>Device identifiers or advertising IDs</li>
+        <li>Usage analytics or behavioral data</li>
+        <li>Any data through third-party trackers or SDKs</li>
+      </ul>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section">
+      <div class="section-number">03</div>
+      <h2>Data Stored on Your Device</h2>
+      <p>
+        All information you enter into Katonagari — including transactions, budgets, categories,
+        and wallet data — is stored locally on your device using an on-device SQLite database.
+      </p>
+      <p>
+        This data never leaves your device unless you explicitly choose to export or back it up.
+        We have no access to this information at any time.
+      </p>
+    </div>
+
+    <!-- Section 4 -->
+    <div class="section">
+      <div class="section-number">04</div>
+      <h2>Notifications</h2>
+      <p>
+        Katonagari may send local push notifications for reminders (daily logs, weekly summaries,
+        bill due dates) if you choose to enable them. These notifications are generated entirely
+        on your device and do not involve any external servers or data transmission.
+      </p>
+    </div>
+
+    <!-- Section 5 -->
+    <div class="section">
+      <div class="section-number">05</div>
+      <h2>Third-Party Services</h2>
+      <p>
+        Katonagari does not integrate any third-party analytics, advertising, or tracking services.
+        We do not use Google Analytics, Firebase, Facebook SDK, or any similar tools.
+      </p>
+      <p>
+        Google Fonts are loaded for typography display purposes. This may result in a standard
+        network request to Google's servers as governed by Google's own Privacy Policy.
+      </p>
+    </div>
+
+    <!-- Section 6 -->
+    <div class="section">
+      <div class="section-number">06</div>
+      <h2>Data Deletion</h2>
+      <p>
+        You have full control over your data at all times. You can delete all app data at any time
+        from the app's Settings screen using the "Reset App Data" option. Uninstalling the app
+        from your device will also permanently remove all locally stored data.
+      </p>
+    </div>
+
+    <!-- Section 7 -->
+    <div class="section">
+      <div class="section-number">07</div>
+      <h2>Children's Privacy</h2>
+      <p>
+        Katonagari is not directed at children under the age of 13. We do not knowingly collect
+        any information from children. Since we collect no data at all, this app is safe for
+        general use by all ages.
+      </p>
+    </div>
+
+    <!-- Section 8 -->
+    <div class="section">
+      <div class="section-number">08</div>
+      <h2>Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. Any changes will be reflected on
+        this page with an updated effective date. We encourage you to review this page periodically.
+        Continued use of the app after changes constitutes acceptance of the revised policy.
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Contact -->
+    <div class="contact-block">
+      <div class="section-number">Contact</div>
+      <h2>Questions?</h2>
+      <p>If you have any questions about this Privacy Policy, feel free to reach out to us.</p>
+      <a href="mailto:lazzstudioid@gmail.com" class="contact-email">lazzstudioid@gmail.com</a>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span class="footer-brand">Katonagari</span>
+      <span class="footer-copy">© 2026 LazzStudioID. All rights reserved.</span>
+    </div>
+
+  </div>
+</body>
+</html>
